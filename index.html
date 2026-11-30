@@ -110,8 +110,8 @@ a{color:var(--corail-fonce)}
 .actions{display:flex;align-items:center;gap:22px;flex-wrap:wrap}
 .fleche-dessin{width:84px;height:62px;color:var(--corail);flex:none}
 .carte-visuel{border-radius:var(--rayon);min-height:380px;padding:26px;display:flex;flex-direction:column;justify-content:space-between}
-.blob{align-self:center;width:min(78%,300px);aspect-ratio:1/1;border-radius:43% 57% 62% 38% / 40% 45% 55% 60%;background:rgba(255,255,255,.18);display:grid;place-items:center;margin-top:6px;box-shadow:inset 0 0 0 1px rgba(255,255,255,.25)}
-.blob img{width:58%;height:auto;filter:drop-shadow(0 6px 18px rgba(120,20,10,.25))}
+.blob{align-self:center;width:min(88%,360px);aspect-ratio:1/1;border-radius:43% 57% 62% 38% / 40% 45% 55% 60%;overflow:hidden;margin-top:6px;box-shadow:0 0 0 8px rgba(255,255,255,.22),0 20px 40px -20px rgba(120,20,10,.5)}
+.blob img{width:100%;height:100%;object-fit:cover;display:block}
 .carte-visuel .bas{display:flex;align-items:center;gap:14px;margin-top:18px}
 .rond-fleur{width:48px;height:48px;border-radius:50%;background:var(--lime);display:grid;place-items:center;flex:none}
 .rond-fleur svg{width:26px;height:26px;color:var(--corail)}
@@ -159,7 +159,10 @@ a{color:var(--corail-fonce)}
 .etiquettes i:nth-of-type(2){left:28%;top:36px;background:var(--lime);color:var(--sur-couleur)}
 
 /* Page intérieure : bandeau dégradé */
-.tete{border-radius:var(--rayon);padding:44px clamp(22px,4vw,48px) 40px;margin-top:20px}
+.tete{border-radius:var(--rayon);padding:44px clamp(22px,4vw,48px) 40px;margin-top:20px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.tete .photo{width:clamp(200px,26vw,320px);aspect-ratio:4/3;border-radius:20px;overflow:hidden;box-shadow:0 0 0 6px rgba(255,255,255,.22);transform:rotate(2deg)}
+.tete .photo img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:760px){ .tete{grid-template-columns:minmax(0,1fr)} .tete .photo{display:none} }
 .tete .fil{display:inline-block;font-size:.78rem;font-weight:700;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.2);border:1px solid rgba(255,255,255,.45);padding:4px 12px;border-radius:999px;margin-bottom:16px}
 .tete h1{font-family:var(--titre);font-weight:800;font-size:clamp(1.8rem,4.4vw,2.9rem);line-height:1.1;margin:0;max-width:22ch;text-wrap:balance;text-shadow:0 2px 18px rgba(120,20,10,.25)}
 .tete p{margin:14px 0 0;max-width:60ch;font-size:1.05rem;text-shadow:0 1px 10px rgba(120,20,10,.35)}
@@ -228,8 +231,8 @@ a.fichier.absent::after{content:"bientôt disponible";font-weight:500;font-size:
 .contact{margin-top:64px}
 .contact-in{background:var(--peche);border-radius:var(--rayon);padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;position:relative;overflow:hidden}
 .contact-in .vague{position:absolute;inset:0;width:100%;height:100%;color:var(--peche-fort);pointer-events:none;opacity:.8}
-.contact .visuel{position:relative;border-radius:20px;aspect-ratio:1/1.05;display:grid;place-items:center}
-.contact .visuel img{width:52%}
+.contact .visuel{position:relative;border-radius:20px;aspect-ratio:1/1;overflow:hidden;padding:6px}
+.contact .visuel img{width:100%;height:100%;object-fit:cover;border-radius:15px;display:block}
 .contact .texte{position:relative}
 .contact h2{font-family:var(--titre);font-weight:700;color:var(--encre);font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.15;margin:0 0 20px;text-wrap:balance}
 .personnes{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
@@ -255,8 +258,7 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
   .carte,.carte.c1,.carte.c2,.carte.c3{min-height:0}
   .etiquettes{display:none}
   .contact-in{grid-template-columns:minmax(0,1fr)}
-  .contact .visuel{aspect-ratio:auto;height:150px}
-  .contact .visuel img{width:auto;height:70%}
+  .contact .visuel{aspect-ratio:16/10}
 }
 @media (max-width:640px){
   .etapes{grid-template-columns:minmax(0,1fr);gap:8px}
@@ -289,11 +291,10 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
 <section class="contact contenant" id="contact" aria-labelledby="contact-titre">
   <div class="contact-in">
     <svg class="vague" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 260 C 120 260 140 40 260 40 S 400 260 520 260 S 660 40 780 40 S 920 260 1040 260" fill="none" stroke="currentColor" stroke-width="44" stroke-linecap="round"/></svg>
-    <div class="visuel degrade"><img src="logo_blanc.png" alt=""></div>
+    <div class="visuel degrade"><img src="images/accompagnement-carre.jpg" alt="Échange avec une conseillère du pôle entreprise" width="800" height="800" loading="lazy"></div>
     <div class="texte">
       <h2 id="contact-titre">Une question sur ton alternance ? Le pôle entreprise t'accompagne.</h2>
       <div class="personnes" id="personnes"></div>
-      <p class="note">Contacts repris de la page d'accueil du kit.</p>
     </div>
   </div>
 </section>
@@ -321,6 +322,7 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
 (function(){
   var DOSSIER = "contenu/";
   var ACCUEIL = "accueil";
+  var PHOTOS = ["echanges", "conference", "tuteurs", "rencontre", "accompagnement"]; // dossier images/
   var vue = document.getElementById("vue");
   var nav = document.getElementById("nav");
   var panneau = document.getElementById("panneau");
@@ -494,7 +496,7 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
       + '<p class="intro">' + d.intro + '</p>'
       + '<div class="actions">' + (offres ? '<a class="pilule corail" href="#offres">Voir les offres</a>' : '')
       + '<svg class="fleche-dessin" viewBox="0 0 84 62" aria-hidden="true"><path d="M4 8 L58 44 M10 22 L58 50 M50 30 L76 56 L44 56 Z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/></svg></div></div>'
-      + '<div class="carte-visuel degrade"><div class="blob"><img src="logo_blanc.png" alt=""></div>'
+      + '<div class="carte-visuel degrade"><div class="blob"><img src="images/rencontre-carre.jpg" alt="Rencontre entre étudiants, tuteurs et équipe Grand Sud" width="900" height="900"></div>'
       + '<div class="bas"><span class="rond-fleur">' + icone("i-fleur") + '</span><p>Grand Sud Formation, école supérieure de tourisme et de management depuis 1991.</p>'
       + (contrat ? '<a class="pilule blanc" href="#contrat">Tes droits</a>' : '') + '</div></div>'
       + '</section>';
@@ -527,8 +529,9 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
   /* ---------- Page intérieure ---------- */
   function vuePage(nom, d){
     var fil = groupeDe[nom] || "Kit Alternance";
-    vue.innerHTML = '<section class="contenant"><header class="tete degrade"><span class="fil">' + echap(fil) + '</span><h1>' + echap(d.titre || titres[nom] || "") + '</h1>'
-      + (d.intro ? '<p>' + d.intro + '</p>' : '') + '</header><article class="lecture" id="lecture"></article></section>';
+    var photo = PHOTOS[(Math.max(0, pages.indexOf(nom))) % PHOTOS.length];
+    vue.innerHTML = '<section class="contenant"><header class="tete degrade"><div><span class="fil">' + echap(fil) + '</span><h1>' + echap(d.titre || titres[nom] || "") + '</h1>'
+      + (d.intro ? '<p>' + d.intro + '</p>' : '') + '</div><div class="photo"><img src="images/' + photo + '.jpg" alt="" width="1200" height="800"></div></header><article class="lecture" id="lecture"></article></section>';
     var lecture = document.getElementById("lecture");
     while(d.corps.firstChild) lecture.appendChild(d.corps.firstChild);
     embellir(nom, lecture);
