@@ -46,6 +46,10 @@ Déposez le fichier dans le dossier `fichiers` **avec exactement le même nom** 
 
 Tant qu'un fichier manque, son bouton s'affiche en pointillés avec la mention « bientôt disponible ».
 
+## Le bloc « Une question sur ton alternance ? »
+
+Il apparaît en bas de chaque page. Les noms, téléphones et e-mails sont repris automatiquement de l'encadré « Ton contact école » de `contenu/accueil.md` : modifiez-les à cet endroit et le bloc suit.
+
 ## Ajouter une page
 
 1. Créez un nouveau fichier dans `contenu`, par exemple `entretien.md`, qui commence par `# Titre de la page`.
