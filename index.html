@@ -232,10 +232,13 @@ a.fichier.absent::after{content:"bientôt disponible";font-weight:500;font-size:
 .contact-in .vague{position:absolute;inset:0;width:100%;height:100%;color:var(--peche-fort);pointer-events:none;opacity:.8}
 .contact .visuel{position:relative;border-radius:20px;aspect-ratio:1/1;overflow:hidden;padding:6px}
 .contact .visuel img{width:100%;height:100%;object-fit:cover;border-radius:15px;display:block}
+.contact .visuel.equipe{padding:0;display:flex;align-items:flex-end;justify-content:center}
+.contact .visuel.equipe img{width:auto;max-width:58%;height:94%;object-fit:contain;object-position:bottom;border-radius:0;margin:0 -5%;filter:drop-shadow(0 10px 24px rgba(120,20,10,.3))}
 .contact .texte{position:relative}
 .contact h2{font-family:var(--titre);font-weight:700;color:var(--encre);font-size:clamp(1.5rem,3.2vw,2.3rem);line-height:1.15;margin:0 0 20px;text-wrap:balance}
 .personnes{display:flex;flex-direction:column;gap:10px;align-items:flex-start}
 .personnes a{display:inline-flex;flex-wrap:wrap;align-items:center;gap:4px 10px;background:var(--carte);color:var(--encre);text-decoration:none;border-radius:999px;padding:10px 18px;font-size:.92rem;max-width:100%}
+.personnes a .avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;margin:-4px 2px -4px -10px;background:var(--peche-fort)}
 .personnes a b{font-weight:700}
 .personnes a span{color:var(--discret);display:inline-flex;align-items:center;gap:6px}
 .personnes a span img{width:16px;height:16px;object-fit:contain}
@@ -291,7 +294,7 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
 <section class="contact contenant" id="contact" aria-labelledby="contact-titre">
   <div class="contact-in">
     <svg class="vague" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M-20 260 C 120 260 140 40 260 40 S 400 260 520 260 S 660 40 780 40 S 920 260 1040 260" fill="none" stroke="currentColor" stroke-width="44" stroke-linecap="round"/></svg>
-    <div class="visuel degrade"><img src="images/accompagnement-carre.jpg" alt="Échange avec une conseillère du pôle entreprise" width="800" height="800" loading="lazy"></div>
+    <div class="visuel degrade equipe" id="equipe-visuel"></div>
     <div class="texte">
       <h2 id="contact-titre">Une question sur ton alternance ? Le pôle entreprise t'accompagne.</h2>
       <div class="personnes" id="personnes"></div>
@@ -400,11 +403,16 @@ footer{padding-block:28px calc(28px + env(safe-area-inset-bottom,0px))}
       if(!l || /^\*\*/.test(l)) return;
       lignes.push(l.replace(/^ou\s+/i, ""));
     });
+    document.getElementById("equipe-visuel").innerHTML = lignes.map(function(l){
+      var nomComplet = l.split("·")[0].trim(), prenom = slug(nomComplet.split(/\s+/).slice(-1)[0] || "");
+      return '<img src="images/equipe/' + prenom + '.webp" alt="' + echap(nomComplet) + '" onerror="this.remove()">';
+    }).join("");
     document.getElementById("personnes").innerHTML = lignes.map(function(l){
       var morceaux = l.split("·").map(function(s){ return s.trim(); });
       var mail = (l.match(/[\w.+-]+@[\w.-]+\.\w+/) || [""])[0];
       var tel = morceaux[1] || "";
-      return '<a href="mailto:' + echap(mail) + '"><b>' + echap(morceaux[0]) + '</b><span><img src="images/icones/tel.png" alt="">' + echap(tel) + '</span><span><img src="images/icones/mail.png" alt="">' + echap(mail) + '</span></a>';
+      var prenom = slug(morceaux[0].split(/\s+/).slice(-1)[0] || "");
+      return '<a href="mailto:' + echap(mail) + '"><img class="avatar" src="images/equipe/' + prenom + '-tete.webp" alt="" onerror="this.remove()"><b>' + echap(morceaux[0]) + '</b><span><img src="images/icones/tel.png" alt="">' + echap(tel) + '</span><span><img src="images/icones/mail.png" alt="">' + echap(mail) + '</span></a>';
     }).join("");
   }
 
