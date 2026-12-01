@@ -6,12 +6,12 @@ Ce qu'il faut mettre, ce qu'il faut éviter, et pourquoi.
 
 Les centres d'intérêt ne sont **pas anodins** sur un CV. Ils servent à :
 
-- ✅ humaniser ta candidature ;
-- ✅ révéler ta personnalité et tes valeurs ;
-- ✅ créer des points de connexion avec le recruteur ;
-- ✅ démontrer indirectement des qualités professionnelles ;
-- ✅ départager deux candidats aux compétences égales ;
-- ✅ montrer ton engagement et ton équilibre vie pro / vie perso.
+- humaniser ta candidature ;
+- révéler ta personnalité et tes valeurs ;
+- créer des points de connexion avec le recruteur ;
+- démontrer indirectement des qualités professionnelles ;
+- départager deux candidats aux compétences égales ;
+- montrer ton engagement et ton équilibre vie pro / vie perso.
 
 > **Attention :** un mauvais centre d'intérêt peut **décrédibiliser** ta candidature ou soulever des questions négatives.
 
