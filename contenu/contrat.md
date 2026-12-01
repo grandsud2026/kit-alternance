@@ -12,12 +12,23 @@ C'est un contrat de travail à part entière, qui combine une formation théoriq
 
 ---
 
-### La rémunération (barème 2026)
+### La rémunération (barème au 1er décembre 2026)
 
-Elle est fixée en pourcentage du SMIC selon ton âge et l'année du contrat, sauf accord plus favorable. Quelques repères :
+<!-- À METTRE À JOUR À CHAQUE REVALORISATION DU SMIC : recalculer les montants (SMIC mensuel brut × pourcentage) et changer la date ci-dessus.
+     SMIC utilisé : 12,51 € brut de l'heure, soit 1 897,35 € brut par mois pour 35 h (151,67 h), en vigueur depuis le 1er décembre 2026 (décret n° 2026-1082 du 25 novembre 2026). -->
 
-- **21 ans, 1re année** : au moins 53 % du SMIC, soit environ 955 € brut par mois
-- **26 ans et plus** : salaire correspondant à l'emploi occupé (100 % du SMIC ou du salaire conventionnel)
+Ton salaire minimum dépend de ton âge et de ton année de contrat. Il est calculé en pourcentage du SMIC (Code du travail, art. D6222-26). Montants bruts par mois pour 35 h par semaine, sur la base du SMIC à **1 897,35 €** au 1er décembre 2026 :
+
+| Ton âge | 1re année | 2e année | 3e année |
+|---|---|---|---|
+| Moins de 18 ans | 27 % · 512,28 € | 39 % · 739,97 € | 55 % · 1 043,54 € |
+| 18 à 20 ans | 43 % · 815,86 € | 51 % · 967,65 € | 67 % · 1 271,22 € |
+| 21 à 25 ans | 53 % · 1 005,60 € | 61 % · 1 157,38 € | 78 % · 1 479,93 € |
+| 26 ans et plus | 100 % · 1 897,35 € | 100 % · 1 897,35 € | 100 % · 1 897,35 € |
+
+- **À partir de 21 ans**, le pourcentage s'applique au salaire minimum de ta convention collective s'il est plus élevé que le SMIC (art. D6222-26). À 26 ans et plus, tu touches au moins le SMIC ou ce salaire conventionnel.
+- **Quand tu changes de tranche d'âge**, le nouveau pourcentage s'applique dès le 1er jour du mois qui suit ton anniversaire.
+- **Ce sont des minimums** : ton employeur ou ta convention collective peuvent prévoir plus.
 
 > ⚠️ **Bon à savoir**
 > Depuis le 1er mars 2025, l'exonération de cotisations salariales ne s'applique plus que sur la part de rémunération qui ne dépasse pas 50 % du SMIC (contre 79 % auparavant). Au-delà, des cotisations sont dues. Concrètement, un apprenti bien rémunéré peut voir un peu plus de charges sur sa fiche de paie qu'avant.
