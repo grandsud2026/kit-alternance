@@ -1,0 +1,70 @@
+{
+  "titre": "Quel métier du tourisme te ressemble ?",
+  "intro": "11 questions, 2 minutes. Réponds spontanément : il n'y a pas de bonne ou de mauvaise réponse.",
+  "profils": {
+    "voyager":    { "section": "J'aime voyager et conseiller", "phrase": "Tu as l'âme d'un créateur de voyages : tu aimes conseiller, comparer et faire rêver tes clients." },
+    "accueillir": { "section": "J'aime accueillir et être au service des clients", "phrase": "Le sens du service, c'est toi : tu aimes que chaque client se sente attendu et bien reçu." },
+    "organiser":  { "section": "J'aime organiser", "phrase": "Planning, budget, jour J : tu es fait·e pour orchestrer des événements qui marquent." },
+    "partager":   { "section": "J'aime partager ma passion pour une destination", "phrase": "Tu aimes raconter, transmettre et faire découvrir : le terrain et les groupes t'attendent." },
+    "digital":    { "section": "J'aime le digital", "phrase": "Réseaux, données, ventes en ligne : tu fais rayonner le tourisme derrière ton écran." },
+    "transport":  { "section": "J'aime l'univers du transport", "phrase": "Calme sous pression et toujours à l'heure : les gares, aéroports et ports ont besoin de toi." },
+    "innover":    { "section": "J'aime innover", "phrase": "Tu veux inventer le tourisme de demain, plus durable et plus utile pour les territoires." }
+  },
+  "questions": [
+    { "q": "Ton samedi idéal ?", "r": [
+      { "t": "Préparer un road trip : comparer les vols, les hébergements, l'itinéraire", "p": ["voyager"] },
+      { "t": "Organiser l'anniversaire surprise d'un ami", "p": ["organiser"] },
+      { "t": "Faire découvrir ta ville à des amis de passage", "p": ["partager"] },
+      { "t": "Créer du contenu pour tes réseaux", "p": ["digital"] } ] },
+    { "q": "Dans un travail de groupe, tu es plutôt…", "r": [
+      { "t": "Celui ou celle qui fait le planning et répartit les tâches", "p": ["organiser", "transport"] },
+      { "t": "Celui ou celle qui met tout le monde à l'aise", "p": ["accueillir"] },
+      { "t": "Celui ou celle qui propose des idées nouvelles", "p": ["innover"] },
+      { "t": "Celui ou celle qui présente devant la classe", "p": ["partager"] } ] },
+    { "q": "Ce qui te motive le plus ?", "r": [
+      { "t": "Voir un client repartir heureux", "p": ["accueillir"] },
+      { "t": "Que tout se passe à l'heure, sans accroc", "p": ["transport"] },
+      { "t": "Faire rêver quelqu'un avec un voyage sur mesure", "p": ["voyager"] },
+      { "t": "Avoir un impact positif sur la planète ou sur ta région", "p": ["innover"] } ] },
+    { "q": "Ton lieu de travail rêvé ?", "r": [
+      { "t": "Un hôtel, un resort ou un palace", "p": ["accueillir"] },
+      { "t": "Un aéroport, une gare ou un port", "p": ["transport"] },
+      { "t": "Dehors, sur le terrain, avec un groupe", "p": ["partager"] },
+      { "t": "Derrière un écran, avec des chiffres et des statistiques", "p": ["digital"] } ] },
+    { "q": "Un vol est annulé, le client est furieux. Tu…", "r": [
+      { "t": "Trouves tout de suite une solution de remplacement", "p": ["transport", "voyager"] },
+      { "t": "Écoutes, rassures et fais un geste commercial", "p": ["accueillir"] },
+      { "t": "Réorganises tout le programme de la journée", "p": ["organiser"] },
+      { "t": "Analyses pourquoi c'est arrivé pour que ça ne se reproduise pas", "p": ["innover", "digital"] } ] },
+    { "q": "La matière que tu préfères ?", "r": [
+      { "t": "Histoire et géographie", "p": ["partager"] },
+      { "t": "Les langues étrangères", "p": ["accueillir", "voyager"] },
+      { "t": "Le marketing et le numérique", "p": ["digital"] },
+      { "t": "L'économie et l'environnement", "p": ["innover"] } ] },
+    { "q": "On te confie un projet. Tu choisis…", "r": [
+      { "t": "Organiser un séminaire de 200 personnes", "p": ["organiser"] },
+      { "t": "Lancer une campagne Instagram pour un hôtel", "p": ["digital"] },
+      { "t": "Créer un circuit de 10 jours au Japon", "p": ["voyager"] },
+      { "t": "Imaginer une offre de tourisme vert dans ta région", "p": ["innover"] } ] },
+    { "q": "Tes amis disent de toi que tu es…", "r": [
+      { "t": "Souriant·e et attentionné·e", "p": ["accueillir"] },
+      { "t": "Calme et fiable, même sous pression", "p": ["transport"] },
+      { "t": "Passionné·e et bavard·e", "p": ["partager"] },
+      { "t": "Créatif·ve et plein·e d'idées", "p": ["organiser", "innover"] } ] },
+    { "q": "Ton rythme idéal ?", "r": [
+      { "t": "Des horaires décalés et des journées toutes différentes", "p": ["transport", "accueillir"] },
+      { "t": "Des temps forts intenses : vive le jour J !", "p": ["organiser"] },
+      { "t": "Des saisons et des groupes qui se succèdent", "p": ["partager"] },
+      { "t": "Un bureau et des projets de fond", "p": ["digital", "innover"] } ] },
+    { "q": "Le plus beau compliment qu'on puisse te faire ?", "r": [
+      { "t": "« Grâce à toi, j'ai fait le voyage de ma vie »", "p": ["voyager"] },
+      { "t": "« On s'est senti comme à la maison »", "p": ["accueillir"] },
+      { "t": "« Quel événement inoubliable ! »", "p": ["organiser"] },
+      { "t": "« J'ai appris plein de choses avec toi »", "p": ["partager"] } ] },
+    { "q": "Sur ton téléphone, tu passes le plus de temps sur…", "r": [
+      { "t": "Google Maps et les sites de voyage", "p": ["voyager", "transport"] },
+      { "t": "Instagram ou TikTok, à analyser ce qui marche", "p": ["digital"] },
+      { "t": "Des podcasts ou des vidéos sur l'environnement", "p": ["innover"] },
+      { "t": "Le groupe WhatsApp où tu organises les sorties", "p": ["organiser"] } ] }
+  ]
+}

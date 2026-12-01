@@ -58,3 +58,11 @@ Il apparaît en bas de chaque page. Les noms, téléphones et e-mails sont repri
 ## Si quelque chose ne s'affiche plus
 
 Le plus souvent, un nom de fichier dans `menu.md` ne correspond pas au fichier du dossier `contenu`, ou un fichier a été enregistré en `.txt` au lieu de `.md`. Vous pouvez aussi demander à Claude de faire la modification à votre place.
+
+## Le quiz « Quel métier du tourisme te ressemble ? »
+
+Le quiz s'affiche en haut de la page Métiers du tourisme grâce à la ligne `<div data-quiz="quiz-metiers-tourisme"></div>` de `contenu/metiers-tourisme.md`.
+Ses questions sont dans `contenu/quiz-metiers-tourisme.json` :
+- chaque réponse donne un point à un ou deux profils (`"p": ["voyager"]`) ;
+- les 7 profils (voyager, accueillir, organiser, partager, digital, transport, innover) renvoient chacun à un intertitre de la page (`"section"`) : la liste des métiers et des structures du résultat est lue directement sous cet intertitre.
+Si vous renommez un intertitre de la page, reportez le nouveau texte dans `"section"`.

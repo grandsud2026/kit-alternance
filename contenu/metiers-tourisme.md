@@ -2,6 +2,9 @@
 
 Le tourisme, ce n'est pas seulement vendre des voyages ! **C'est un secteur qui regroupe des centaines de métiers**, dans l'hôtellerie, l'événementiel, le transport, le luxe, le digital, le sport ou encore la culture. **Découvre celui qui te ressemble.**
 
+<!-- Le quiz ci-dessous est réglé dans le fichier contenu/quiz-metiers-tourisme.json -->
+<div data-quiz="quiz-metiers-tourisme"></div>
+
 ## ✈️ J'aime voyager et conseiller
 - Conseiller voyages
 - Travel planner

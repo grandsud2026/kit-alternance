@@ -278,6 +278,31 @@ a.fichier.absent::after{content:"bientôt disponible";font-weight:600;font-size:
 .etat{color:var(--discret);padding:60px 0;text-align:center}
 .carte-lecture{border:2px solid var(--contour);border-radius:18px;background:var(--carte);box-shadow:6px 6px 0 var(--contour);padding:clamp(18px,4vw,44px)}
 
+/* Quiz de personnalité */
+.quiz{margin:0 0 2.4em;border:2px solid var(--contour);border-radius:18px;background:var(--peche-clair);box-shadow:6px 6px 0 var(--contour);padding:clamp(20px,4vw,36px);position:relative;overflow:hidden}
+.quiz .quiz-etiquette{display:inline-block;font-size:.72rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;background:var(--lime);color:var(--sur-couleur);border:2px solid var(--contour);border-radius:999px;padding:3px 12px;transform:rotate(-2deg)}
+.lecture .quiz h2{margin:.5em 0 .3em;font-size:clamp(1.5rem,3.2vw,2.1rem)}
+.lecture .quiz h2::after{display:none}
+.quiz .barre{height:10px;border:2px solid var(--contour);border-radius:999px;background:var(--carte);overflow:hidden;margin:18px 0 6px}
+.quiz .barre i{display:block;height:100%;background:var(--corail);transition:width .25s}
+.quiz .compteur{font-size:.8rem;font-weight:700;color:var(--discret)}
+.quiz .question{font-weight:900;font-size:1.2rem;color:var(--encre);margin:14px 0 14px;line-height:1.3}
+.quiz .choix{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.quiz .choix button{font:700 .95rem/1.35 var(--police);text-align:left;color:var(--encre);background:var(--carte);border:2px solid var(--contour);border-radius:12px;padding:14px 16px;cursor:pointer;box-shadow:3px 3px 0 var(--contour);display:flex;gap:12px;align-items:flex-start;transition:transform .1s}
+.quiz .choix button b{flex:none;width:26px;height:26px;border-radius:50%;background:var(--lime);color:var(--sur-couleur);border:2px solid var(--sur-couleur);display:grid;place-items:center;font-size:.8rem}
+.quiz .choix button:hover{transform:translate(-2px,-2px);background:var(--lime);color:var(--sur-couleur)}
+.quiz .pied-quiz{display:flex;justify-content:space-between;align-items:center;margin-top:16px;gap:12px;flex-wrap:wrap}
+.quiz .lien{font:700 .85rem var(--police);background:none;border:0;color:var(--encre);text-decoration:underline;cursor:pointer;padding:0}
+.quiz .resultat{background:var(--carte);border:2px solid var(--contour);border-radius:14px;padding:clamp(16px,3vw,26px);margin-top:16px}
+.quiz .resultat .emoji{font-size:2.4rem;line-height:1}
+.lecture .quiz .resultat h3{color:var(--encre);font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:900;margin:.3em 0 .2em}
+.quiz .resultat ul{columns:2;column-gap:24px}
+.quiz .resultat li{break-inside:avoid}
+.quiz .structures{font-size:.88rem;color:var(--discret);font-weight:600}
+.quiz .second{margin-top:14px;font-size:.92rem;padding-top:12px;border-top:2px dashed var(--trait)}
+.quiz .actions-quiz{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
+@media (max-width:640px){ .quiz .choix{grid-template-columns:minmax(0,1fr)} .quiz .resultat ul{columns:1} }
+
 /* Bloc contact */
 .contact{margin-top:64px}
 .contact-in{background:var(--peche);border:2px solid var(--contour);border-radius:18px;box-shadow:6px 6px 0 var(--contour);padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;position:relative;overflow:hidden}
@@ -513,6 +538,68 @@ footer{background:#1E1A19;color:#E9DFDA;margin-top:64px;padding-block:44px calc(
       });
       racine.prepend(som);
     }
+    racine.querySelectorAll("[data-quiz]").forEach(function(z){ racine.prepend(z); lancerQuiz(z, racine); });
+  }
+
+  /* ---------- Quiz de personnalité (réglages dans contenu/<nom>.json) ---------- */
+  function lancerQuiz(zone, racine){
+    zone.classList.add("quiz");
+    fetch(DOSSIER + zone.dataset.quiz + ".json", {cache:"no-cache"}).then(function(r){ if(!r.ok) throw 0; return r.json(); }).then(function(Q){
+      var cles = Object.keys(Q.profils), max = {}, points, i;
+      cles.forEach(function(k){ max[k] = 0; });
+      Q.questions.forEach(function(q){ q.r.forEach(function(r){ r.p.forEach(function(k){ if(k in max) max[k]++; }); }); });
+      function section(k){
+        var nom = Q.profils[k].section.toLowerCase(), h = null;
+        racine.querySelectorAll("h2").forEach(function(x){ if(!h && x.textContent.toLowerCase().indexOf(nom) >= 0) h = x; });
+        return h;
+      }
+      function accueil(){
+        zone.innerHTML = '<span class="quiz-etiquette">Quiz</span><h2>' + echap(Q.titre) + '</h2><p>' + echap(Q.intro) + '</p>'
+          + '<div class="actions-quiz"><button class="bouton jaune" type="button">Commencer le quiz</button></div>';
+        zone.querySelector("button").onclick = function(){ points = {}; cles.forEach(function(k){ points[k] = 0; }); i = 0; question(); };
+      }
+      function question(){
+        var q = Q.questions[i];
+        zone.innerHTML = '<span class="quiz-etiquette">Quiz</span><div class="barre"><i style="width:' + Math.round(i / Q.questions.length * 100) + '%"></i></div>'
+          + '<span class="compteur">Question ' + (i+1) + ' sur ' + Q.questions.length + '</span><p class="question">' + echap(q.q) + '</p><div class="choix">'
+          + q.r.map(function(r, j){ return '<button type="button" data-j="' + j + '"><b>' + "ABCDEF"[j] + '</b><span>' + echap(r.t) + '</span></button>'; }).join("")
+          + '</div><div class="pied-quiz">' + (i ? '<button type="button" class="lien" data-retour>← Question précédente</button>' : '<span></span>') + '</div>';
+        zone.querySelectorAll(".choix button").forEach(function(b){
+          b.onclick = function(){
+            var r = q.r[+b.dataset.j]; q._choix = r;
+            r.p.forEach(function(k){ if(k in points) points[k]++; });
+            i++; if(i < Q.questions.length) question(); else resultat();
+          };
+        });
+        var ret = zone.querySelector("[data-retour]");
+        if(ret) ret.onclick = function(){ i--; var p = Q.questions[i]._choix; if(p) p.p.forEach(function(k){ if(k in points) points[k]--; }); question(); };
+        zone.scrollIntoView({block:"nearest"});
+      }
+      function detail(k){
+        var h = section(k), titre = h ? h.textContent.trim() : Q.profils[k].section, liste = "", lieux = "";
+        for(var n = h && h.nextElementSibling; n && n.tagName !== "H2" && n.tagName !== "HR"; n = n.nextElementSibling){
+          if(n.tagName === "UL" && !liste) liste = n.outerHTML;
+          else if(n.tagName === "P" && !lieux) lieux = n.innerHTML;
+        }
+        return {h:h, titre:titre, liste:liste, lieux:lieux};
+      }
+      function resultat(){
+        var tri = cles.slice().sort(function(a, b){ return points[b] / (max[b]||1) - points[a] / (max[a]||1); });
+        var a = detail(tri[0]), b = detail(tri[1]);
+        var m = a.titre.match(/^(\S+)\s+(.*)$/), emoji = m && !/[a-zA-ZÀ-ÿ]/.test(m[1]) ? m[1] : "", nom = emoji ? m[2] : a.titre;
+        zone.innerHTML = '<span class="quiz-etiquette">Ton résultat</span><div class="resultat">'
+          + (emoji ? '<div class="emoji">' + emoji + '</div>' : '') + '<h3>' + echap(nom) + '</h3><p>' + echap(Q.profils[tri[0]].phrase) + '</p>'
+          + (a.liste ? '<p><strong>Les métiers faits pour toi :</strong></p>' + a.liste : '')
+          + (a.lieux ? '<p class="structures">Où les exercer : ' + a.lieux + '</p>' : '')
+          + '<p class="second">Ton deuxième profil : <strong>' + echap(b.titre) + '</strong>' + (b.h ? ' · <button type="button" class="lien" data-voir="1">voir les métiers</button>' : '') + '</p></div>'
+          + '<div class="actions-quiz"><a class="bouton jaune" href="#bases-de-donnees">Trouver des entreprises</a><button type="button" class="bouton noir" data-refaire>Refaire le quiz</button></div>'
+          + '<p style="font-size:.85rem;margin-top:14px">Ce quiz donne une piste, pas un verdict. Parles-en au pôle entreprise pour cibler ta recherche.</p>';
+        zone.querySelector("[data-refaire]").onclick = function(){ Q.questions.forEach(function(q){ delete q._choix; }); accueil(); zone.scrollIntoView({block:"nearest"}); };
+        var v = zone.querySelector("[data-voir]"); if(v) v.onclick = function(){ b.h.scrollIntoView({behavior:"smooth"}); };
+        zone.scrollIntoView({block:"start"});
+      }
+      accueil();
+    }).catch(function(){ zone.remove(); });
   }
   function pastille(v){
     var c = /ouvert/i.test(v) ? "ouvert" : /examen|cours/i.test(v) ? "examen" : /pourvu|ferm/i.test(v) ? "pourvu" : "";
@@ -542,7 +629,7 @@ footer{background:#1E1A19;color:#E9DFDA;margin-top:64px;padding-block:44px calc(
   ];
   var ESSENTIELS = [
     {page:"prompt-cv", puce:"IA", icone:"appareil", texte:"Des prompts prêts à copier pour un CV qui sort du lot."},
-    {page:"metiers-tourisme", puce:"Métiers", icone:"avion-blanc", texte:"Les postes à cibler dans le tourisme."},
+    {page:"metiers-tourisme", puce:"Quiz", icone:"avion-blanc", texte:"Fais le quiz : quel métier du tourisme te ressemble ?"},
     {page:"culture-generale", puce:"Culture", icone:"globe-corail", texte:"Des chaînes pour briller en entretien."}
   ];
 
