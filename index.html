@@ -303,6 +303,10 @@ a.fichier.absent::after{content:"bientôt disponible";font-weight:600;font-size:
 .quiz .actions-quiz{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 @media (max-width:640px){ .quiz .choix{grid-template-columns:minmax(0,1fr)} .quiz .resultat ul{columns:1} }
 
+a.candidater{display:inline-flex;align-items:center;gap:8px;font:800 .85rem var(--police);text-decoration:none;color:var(--sur-couleur);background:var(--lime);border:2px solid var(--sur-couleur);border-radius:10px;padding:7px 14px;box-shadow:3px 3px 0 var(--contour);white-space:nowrap;align-self:flex-start}
+a.candidater::after{content:"→"}
+a.candidater:hover{transform:translate(-2px,-2px)}
+
 /* Bloc contact */
 .contact{margin-top:64px}
 .contact-in{background:var(--peche);border:2px solid var(--contour);border-radius:18px;box-shadow:6px 6px 0 var(--contour);padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,280px) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center;position:relative;overflow:hidden}
@@ -504,6 +508,15 @@ footer{background:#1E1A19;color:#E9DFDA;margin-top:64px;padding-block:44px calc(
         var td = tr.children[col]; if(!td) return;
         var v = td.textContent.trim(); if(v) td.innerHTML = pastille(v);
       });
+      if(col>=0 && nom === "offres"){
+        var th = document.createElement("th"); th.textContent = "Intéressé·e ?"; t.querySelector("thead tr").appendChild(th);
+        var iLieu = -1; t.querySelectorAll("th").forEach(function(x,i){ if(/^lieu$/i.test(x.textContent.trim())) iLieu = i; });
+        t.querySelectorAll("tbody tr").forEach(function(tr){
+          var c = tr.children, cell = document.createElement("td");
+          cell.innerHTML = candidater(c[0] ? c[0].textContent.trim() : "", iLieu>=0 && c[iLieu] ? c[iLieu].textContent.trim() : "", c[col] ? c[col].textContent.trim() : "");
+          tr.appendChild(cell);
+        });
+      }
     });
     racine.querySelectorAll('li input[type="checkbox"]').forEach(function(cb, i){
       var li = cb.closest("li"); li.classList.add("tache");
@@ -600,6 +613,19 @@ footer{background:#1E1A19;color:#E9DFDA;margin-top:64px;padding-block:44px calc(
       }
       accueil();
     }).catch(function(){ zone.remove(); });
+  }
+  /* Bouton « Je candidate » : ouvre un e-mail prérempli pour Molly (le CV est à joindre par l'étudiant) */
+  function candidater(type, lieu, etat){
+    if(/pourvu|ferm/i.test(etat)) return "";
+    var c = contacts.filter(function(x){ return x.prenom === "molly"; })[0] || contacts[0];
+    if(!c || !c.mail) return "";
+    var offre = type + (lieu ? " à " + lieu : "");
+    var sujet = "Candidature offre partenaire : " + offre;
+    var corps = "Bonjour " + (c.nom.split(/\s+/).slice(-1)[0] || "") + ",\n\n"
+      + "Je suis intéressé·e par l'offre « " + offre + " » publiée sur le Kit Alternance.\n"
+      + "Vous trouverez mon CV personnalisé pour cette offre en pièce jointe.\n\n"
+      + "Nom et prénom :\nFormation :\nTéléphone :\n\nMerci,\n";
+    return '<a class="candidater" href="mailto:' + echap(c.mail) + '?subject=' + encodeURIComponent(sujet) + '&body=' + encodeURIComponent(corps) + '">Je candidate</a>';
   }
   function pastille(v){
     var c = /ouvert/i.test(v) ? "ouvert" : /examen|cours/i.test(v) ? "examen" : /pourvu|ferm/i.test(v) ? "pourvu" : "";
@@ -743,7 +769,7 @@ footer{background:#1E1A19;color:#E9DFDA;margin-top:64px;padding-block:44px calc(
         var etat = iEtat >= 0 && c[iEtat] ? c[iEtat].textContent.trim() : "";
         var autres = [].filter.call(c, function(_, i){ return i !== 0 && i !== iLieu && i !== iEtat; }).map(function(td){ return td.textContent.trim(); }).filter(Boolean);
         return '<article class="offre"><b>' + echap(type) + '</b>' + (lieu ? '<span class="lieu">' + echap(lieu) + '</span>' : '')
-          + (autres.length ? '<span style="font-size:.85rem">' + echap(autres.join(" · ")) + '</span>' : '') + (etat ? pastille(etat) : '') + '</article>';
+          + (autres.length ? '<span style="font-size:.85rem">' + echap(autres.join(" · ")) + '</span>' : '') + (etat ? pastille(etat) : '') + candidater(type, lieu, etat) + '</article>';
       });
       zone.innerHTML = cartes.length ? cartes.join("") : vide;
     }).catch(function(){ zone.innerHTML = '<p class="offres-vide">Les offres sont sur la page <a href="#offres">Postes de nos partenaires</a>.</p>'; });
