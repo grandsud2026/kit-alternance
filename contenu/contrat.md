@@ -42,18 +42,18 @@ Les personnes de 30 ans et plus peuvent accéder à un contrat de professionnali
 
 **Les avantages pour le candidat**
 
-- ✓ Acquérir une qualification reconnue
-- ✓ Développer une expérience professionnelle concrète
-- ✓ Être rémunéré pendant la formation
-- ✓ Faciliter son retour à l'emploi
-- ✓ Construire un réseau professionnel
+- Acquérir une qualification reconnue
+- Développer une expérience professionnelle concrète
+- Être rémunéré pendant la formation
+- Faciliter son retour à l'emploi
+- Construire un réseau professionnel
 
 **Les avantages pour l'employeur**
 
-- ✓ Recruter et former un futur collaborateur
-- ✓ Adapter les compétences aux besoins de l'entreprise
-- ✓ Bénéficier, selon les dispositifs en vigueur, d'aides à l'embauche ou à la formation
-- ✓ Réduire les coûts liés au recrutement
+- Recruter et former un futur collaborateur
+- Adapter les compétences aux besoins de l'entreprise
+- Bénéficier, selon les dispositifs en vigueur, d'aides à l'embauche ou à la formation
+- Réduire les coûts liés au recrutement
 
 Pour la méthode : [Comment trouver un contrat de professionnalisation ?](#contrat-pro)
 
