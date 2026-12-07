@@ -421,6 +421,7 @@ footer{background:#1E1A19;color:#E9DFDA;margin-top:64px;padding-block:44px calc(
   var DOSSIER = "contenu/";
   var ACCUEIL = "accueil";
   var PHOTOS = ["echanges", "conference", "tuteurs", "rencontre", "accompagnement"]; // dossier images/
+  var PHOTO_PAGE = {"contrat":"etudiants-atelier", "prompt-entretien":"classe-tourisme"}; // photo imposée pour certaines pages
   var vue = document.getElementById("vue");
   var nav = document.getElementById("nav");
   var panneau = document.getElementById("panneau");
@@ -793,6 +794,7 @@ footer{background:#1E1A19;color:#E9DFDA;margin-top:64px;padding-block:44px calc(
   function vuePage(nom, d){
     var fil = groupeDe[nom] || "Kit Alternance";
     var photo = PHOTOS[Math.max(0, pages.indexOf(nom)) % PHOTOS.length];
+    if(PHOTO_PAGE[nom]) photo = PHOTO_PAGE[nom];
     vue.innerHTML = '<section class="contenant"><header class="tete"><div><span class="fil">' + echap(fil) + '</span><h1>' + echap(d.titre || titres[nom] || "") + '</h1>'
       + (d.intro ? '<p>' + d.intro + '</p>' : '') + '</div><div class="photo">' + sym("i-eclat","eclat") + '<div class="cadre-photo"><img src="images/' + photo + '.jpg" alt="" width="1200" height="800"></div></div></header>'
       + '<article class="lecture" id="lecture"></article></section>';
