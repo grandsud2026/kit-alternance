@@ -14,8 +14,7 @@
 
 | Type de structure | Lieu | État |
 |---|---|---|
-| Hôtel | Brive-la-Gaillarde | Candidatures en cours d'examen |
-| Hébergement touristique | Saint-Lary-Soulan | Candidatures en cours d'examen |
+| Entreprise de sécurité (BTS Tourisme) | Toulouse | Ouvert aux candidatures |
 
 👉 **Une offre t'intéresse ?** Clique sur **Je candidate** : un e-mail prêt à envoyer au pôle entreprise s'ouvre. Joins-y ton CV personnalisé pour cette offre, complète tes coordonnées et envoie.
 
