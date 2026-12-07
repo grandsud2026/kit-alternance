@@ -15,6 +15,7 @@
 | Type de structure | Lieu | État |
 |---|---|---|
 | Entreprise de sécurité (BTS Tourisme) | Toulouse | Ouvert aux candidatures |
+| Groupe industriel aéronautique : hôte·sse d'accueil MICE, 2 postes (BTS Tourisme) | Toulouse-Blagnac | Ouvert aux candidatures |
 
 👉 **Une offre t'intéresse ?** Clique sur **Je candidate** : un e-mail prêt à envoyer au pôle entreprise s'ouvre. Joins-y ton CV personnalisé pour cette offre, complète tes coordonnées et envoie.
 
