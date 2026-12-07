@@ -98,6 +98,8 @@
 
 ## Soft skills : compétences relationnelles
 
+<p class="encart-insta">📸 Retrouve aussi nos conseils soft skills et management sur <a href="https://www.instagram.com/ecolegrandsud/" target="_blank" rel="noopener">@ecolegrandsud sur Instagram</a></p>
+
 ### Communication professionnelle
 - Communication écrite formelle et informelle
 - Communication orale persuasive

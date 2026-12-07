@@ -137,7 +137,7 @@ h1,h2,h3{font-family:var(--police);color:var(--encre);letter-spacing:-.02em}
 .carte-c b{font-weight:900;font-size:1.12rem;line-height:1.15;margin-bottom:6px}
 .carte-c span{font-size:.85rem;line-height:1.4}
 .carte-c.f1{background:var(--lime)}
-.carte-c.f2{background:#F6B9A6}
+.carte-c.f2{background:#FACFC7}
 .carte-c.f3{background:#FFF1D9}
 .carte-c.f4{background:var(--orange);color:#fff}
 .carte-c.f4 img{filter:brightness(0) invert(1)}
@@ -318,6 +318,16 @@ a.candidater:hover{transform:translate(-2px,-2px)}
 .personnes a b{font-weight:800}
 .personnes a span{color:var(--discret);display:inline-flex;align-items:center;gap:6px;font-weight:600}
 .personnes a span img{width:16px;height:16px;object-fit:contain}
+.personnes a.principal{font-size:1rem;padding:12px 22px;background:var(--lime);color:var(--sur-couleur)}
+.personnes a.principal .avatar{width:56px;height:56px}
+.personnes a.principal b{font-size:1.15rem}
+.personnes a.principal span{color:var(--sur-couleur)}
+.personnes .role{font-size:.78rem;font-weight:800;text-transform:uppercase;letter-spacing:.06em;margin:4px 0 -4px}
+.contact .visuel img.seule{height:96%;margin:0}
+.pied .insta{display:inline-flex;align-items:center;gap:8px;margin-top:14px;color:#fff;font-weight:800;font-size:.85rem;text-decoration:none;border:2px solid #E9DFDA;border-radius:999px;padding:6px 14px}
+.pied .insta:hover{background:#fff;color:#1E1A19}
+.encart-insta{display:block;border:2px solid var(--contour);border-radius:14px;background:#FACFC7;color:#2A1A16;padding:14px 18px;box-shadow:var(--ombre);margin:18px 0}
+.encart-insta a{color:#2A1A16;font-weight:800}
 .personnes a:hover{background:var(--lime);color:var(--sur-couleur)}
 
 /* Pied de page */
@@ -388,6 +398,7 @@ footer{background:#1E1A19;color:#E9DFDA;margin-top:64px;padding-block:44px calc(
       <div>
         <a class="marque" href="#accueil"><img src="logo_blanc.png" alt="Grand Sud Formation"><span>Grand Sud<small>Management &amp; Tourism School</small></span></a>
         <p>Prépare. Prospecte. Signe.<br>École supérieure de tourisme et de management depuis 1991.</p>
+        <a class="insta" href="https://www.instagram.com/ecolegrandsud/" target="_blank" rel="noopener">Instagram @ecolegrandsud</a>
       </div>
       <div id="pied-colonnes" style="display:contents"></div>
     </div>
@@ -481,11 +492,16 @@ footer{background:#1E1A19;color:#E9DFDA;margin-top:64px;padding-block:44px calc(
       var mail = (l.match(/[\w.+-]+@[\w.-]+\.\w+/) || [""])[0];
       contacts.push({nom:m[0], prenom:slug(m[0].split(/\s+/).slice(-1)[0] || ""), tel:m[1] || "", mail:mail});
     });
-    document.getElementById("equipe-visuel").innerHTML = contacts.map(function(c){
-      return '<img src="images/equipe/' + c.prenom + '.webp" alt="' + echap(c.nom) + '" onerror="this.remove()">';
+    // Molly (pôle entreprise) mise en avant : seule sur la photo et en premier dans la liste
+    var ordre = contacts.slice().sort(function(a, b){ return (b.prenom === "molly") - (a.prenom === "molly"); });
+    var molly = ordre[0] && ordre[0].prenom === "molly" ? ordre[0] : null;
+    document.getElementById("equipe-visuel").innerHTML = (molly ? [molly] : contacts).map(function(c){
+      return '<img' + (molly ? ' class="seule"' : '') + ' src="images/equipe/' + c.prenom + '.webp" alt="' + echap(c.nom) + '" onerror="this.remove()">';
     }).join("");
-    document.getElementById("personnes").innerHTML = contacts.map(function(c){
-      return '<a href="mailto:' + echap(c.mail) + '"><img class="avatar" src="images/equipe/' + c.prenom + '-tete.webp" alt="" onerror="this.remove()"><b>' + echap(c.nom) + '</b>'
+    document.getElementById("personnes").innerHTML = ordre.map(function(c, i){
+      var principal = molly && i === 0;
+      return (principal ? '<p class="role">Ta référente alternance</p>' : (molly && i === 1 ? '<p class="role">Aussi à ton écoute</p>' : ''))
+        + '<a' + (principal ? ' class="principal"' : '') + ' href="mailto:' + echap(c.mail) + '"><img class="avatar" src="images/equipe/' + c.prenom + '-tete.webp" alt="" onerror="this.remove()"><b>' + echap(c.nom) + '</b>'
         + '<span><img src="images/icones/tel.png" alt="">' + echap(c.tel) + '</span><span><img src="images/icones/mail.png" alt="">' + echap(c.mail) + '</span></a>';
     }).join("");
   }

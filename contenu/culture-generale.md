@@ -2,6 +2,8 @@
 
 Une sélection de chaînes YouTube pour enrichir ta culture et briller en entretien. Liste non exhaustive.
 
+<p class="encart-insta">📸 Pour aller plus loin, retrouve aussi nos contenus voyage et culture sur <a href="https://www.instagram.com/ecolegrandsud/" target="_blank" rel="noopener">@ecolegrandsud sur Instagram</a></p>
+
 | Thème | Chaîne | Lien |
 |---|---|---|
 | Économie et géopolitique | Le dessous des cartes (ARTE) | [Voir sur arte.tv](https://www.arte.tv/fr/videos/RC-014036/le-dessous-des-cartes/) |
