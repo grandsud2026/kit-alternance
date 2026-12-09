@@ -13,7 +13,6 @@
   var FORMATIONS = {
     tourisme: {nom:"BTS Tourisme", mots:["agence de voyages","office de tourisme","hôtel","tour-opérateur","camping","résidence de tourisme","compagnie aérienne","location de voitures","musée","organisateur d'événements"]},
     mco: {nom:"BTS MCO", mots:["magasin de prêt-à-porter","supermarché","magasin de sport","boutique","magasin de bricolage","parfumerie","opticien","magasin d'électroménager","jardinerie","concession automobile"]},
-    ndrc: {nom:"BTS NDRC", mots:["agence immobilière","banque","assurance","concession automobile","agence d'intérim","grossiste","agence de communication","opérateur téléphonique","courtier","centre d'appels"]},
     sup: {nom:"Bachelor ou Mastère", mots:["siège social","agence de communication","cabinet de conseil","banque","assurance","grande distribution","agence de voyages","hôtel","agence d'intérim","start-up"]},
     autre: {nom:"Autre formation", mots:["entreprise","commerce","agence","hôtel","magasin","bureau"]}
   };
