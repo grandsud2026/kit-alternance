@@ -18,6 +18,7 @@
 - [Prompts IA pour l'entretien](prompt-entretien)
 
 ## Prospecter
+- [Ma zone de recherche](zone)
 - [Bases de données](bases-de-donnees)
 - [Métiers du tourisme](metiers-tourisme)
 - [Métiers du commerce et du management](metiers-commerce)

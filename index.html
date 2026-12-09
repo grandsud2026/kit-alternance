@@ -99,8 +99,8 @@ h1,h2,h3{font-family:var(--police);color:var(--encre);letter-spacing:-.02em}
 .panneau .groupe{font-weight:800;font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;color:var(--discret);margin:18px 0 6px}
 .panneau a{display:block;padding:10px 14px;border-radius:10px;color:var(--encre);text-decoration:none;font-weight:600}
 .panneau a[aria-current="page"]{background:var(--lime);color:var(--sur-couleur)}
-@media (max-width:1400px){ .entete .bouton.noir{display:none} }
-@media (max-width:1180px){ .nav{display:none} .bouton-menu{display:block} }
+@media (max-width:1750px){ .entete .bouton.noir{display:none} }
+@media (max-width:1360px){ .nav{display:none} .bouton-menu{display:block} }
 
 /* Sections */
 .section{padding-block:56px 0}
@@ -234,7 +234,7 @@ h1,h2,h3{font-family:var(--police);color:var(--encre);letter-spacing:-.02em}
 
 /* Contenu Markdown */
 .lecture{max-width:860px;margin:0 auto;padding-block:36px 10px}
-.page-offres .lecture{max-width:1080px}
+.page-offres .lecture,.page-zone .lecture{max-width:1080px}
 .lecture > h1{display:none}
 .lecture h2{font-weight:900;font-size:clamp(1.45rem,2.8vw,1.9rem);line-height:1.15;margin:2.2em 0 .7em;text-wrap:balance}
 .lecture > h2:first-child,.lecture > .sommaire + h2{margin-top:.4em}
@@ -310,6 +310,38 @@ a.fichier.absent::after{content:"bientôt disponible";font-weight:600;font-size:
 .simu .montant{font-size:clamp(2rem,5vw,2.8rem);font-weight:900;color:var(--encre);margin:.1em 0;line-height:1.1}
 .simu .montant small{font-size:.9rem;font-weight:700;color:var(--discret)}
 .simu .petit{font-size:.85rem;color:var(--discret);font-weight:600;margin:0}
+.zone .zone-form{display:grid;gap:16px;margin-top:10px}
+.zone .champ{display:flex;flex-direction:column;gap:6px;font-weight:800;color:var(--encre)}
+.zone .champ[hidden]{display:none}
+.zone .aide{font-weight:600;font-size:.85rem;color:var(--discret)}
+.zone .champ input[type=text],.zone .champ select,.zone-test-form input{font:600 1rem var(--police);color:var(--encre);background:var(--carte);border:2px solid var(--contour);border-radius:12px;padding:10px 14px;max-width:520px}
+.zone .champ input[type=range]{max-width:520px;accent-color:var(--corail)}
+.zone output{font-weight:900;color:var(--corail-fonce)}
+.zone fieldset{border:0;padding:0;margin:0}
+.zone legend{font-weight:800;color:var(--encre);margin-bottom:6px}
+.zone .options{display:flex;flex-wrap:wrap;gap:10px}
+.zone .options label{display:flex;gap:8px;align-items:center;font-weight:700;background:var(--carte);border:2px solid var(--contour);border-radius:12px;padding:10px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--contour)}
+.zone .options label:has(input:checked){background:var(--lime);color:var(--sur-couleur)}
+.zone .zone-form .bouton{justify-self:start}
+.zone-resultat{margin-top:22px}
+.zone-carte{position:relative;z-index:0;height:clamp(340px,60vh,560px);border:2px solid var(--contour);border-radius:14px;overflow:hidden;background:var(--carte)}
+.zone-legende{display:flex;flex-wrap:wrap;gap:14px;font-size:.85rem;font-weight:700;margin-bottom:8px}
+.zone-legende span::before{content:"";display:inline-block;width:14px;height:14px;border-radius:4px;margin-right:6px;vertical-align:-2px}
+.zone-legende .v::before{background:rgba(238,122,30,.4)}
+.zone-legende .t::before{background:rgba(21,101,192,.55)}
+.zone-legende .m::before{background:linear-gradient(90deg,#e3001b 50%,#ffcd00 50%);height:5px;vertical-align:3px}
+.zone-legende [hidden]{display:none}
+.zone-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0}
+.zone-mots{display:flex;flex-wrap:wrap;gap:8px}
+.zone-mots button{font:700 .85rem var(--police);color:var(--encre);background:var(--carte);border:2px solid var(--contour);border-radius:999px;padding:6px 12px;cursor:pointer}
+.zone-mots button.actif{background:var(--lime);color:var(--sur-couleur)}
+.zone-test{background:var(--carte);border:2px solid var(--contour);border-radius:14px;padding:16px 18px;margin:20px 0}
+.lecture .zone h3{font-size:1.15rem;margin:1.2em 0 .4em}
+.lecture .zone-test h3{margin-top:0}
+.zone-test-form{display:flex;flex-wrap:wrap;gap:10px}
+.zone-test-form input{flex:1 1 260px}
+.zone .tableau-defile{overflow-x:auto}
+.zone .petit{font-size:.85rem;color:var(--discret);font-weight:600}
 .quiz .actions-quiz{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 @media (max-width:640px){ .quiz .choix{grid-template-columns:minmax(0,1fr)} .quiz .resultat ul{columns:1} }
 
@@ -580,8 +612,20 @@ footer{background:#1E1A19;color:#E9DFDA;margin-top:64px;padding-block:44px calc(
     }
     racine.querySelectorAll("[data-quiz]").forEach(function(z){ racine.prepend(z); lancerQuiz(z, racine); });
     racine.querySelectorAll("[data-simulateur]").forEach(lancerSimulateur);
+    racine.querySelectorAll("[data-zone]").forEach(function(z){ racine.prepend(z); lancerZone(z); });
   }
 
+  /* ---------- Ma zone de recherche : charge Leaflet et js/zone.js seulement sur cette page ---------- */
+  var zonePrete = null;
+  function lancerZone(z){
+    z.innerHTML = '<p>Chargement de la carte…</p>';
+    if(!zonePrete) zonePrete = new Promise(function(ok, ko){
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "vendor/leaflet/leaflet.css"; document.head.appendChild(l);
+      var charger = function(src){ return new Promise(function(o, k){ var s = document.createElement("script"); s.src = src; s.onload = o; s.onerror = k; document.head.appendChild(s); }); };
+      charger("vendor/leaflet/leaflet.js").then(function(){ return charger("js/zone.js"); }).then(function(){ return window.KitZone.charger(""); }).then(ok, ko);
+    });
+    zonePrete.then(function(){ window.KitZone(z); }, function(){ zonePrete = null; z.innerHTML = '<p>La carte n\'a pas pu être chargée. Recharge la page.</p>'; });
+  }
   /* ---------- Simulateur de salaire (SMIC réglé dans contenu/simulateur.md, attribut data-smic) ---------- */
   function lancerSimulateur(zone){
     var SMIC = parseFloat(zone.dataset.smic) || 0, dateSmic = zone.dataset.smicDate || "";
