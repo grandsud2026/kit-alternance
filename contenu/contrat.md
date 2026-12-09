@@ -30,6 +30,8 @@ Ton salaire minimum dépend de ton âge et de ton année de contrat. Il est calc
 - **Quand tu changes de tranche d'âge**, le nouveau pourcentage s'applique dès le 1er jour du mois qui suit ton anniversaire.
 - **Ce sont des minimums** : ton employeur ou ta convention collective peuvent prévoir plus.
 
+👉 Calcule ton salaire en 30 secondes avec notre [simulateur de salaire](#simulateur).
+
 > ⚠️ **Bon à savoir**
 > Depuis le 1er mars 2025, l'exonération de cotisations salariales ne s'applique plus que sur la part de rémunération qui ne dépasse pas 50 % du SMIC (contre 79 % auparavant). Au-delà, des cotisations sont dues. Concrètement, un apprenti bien rémunéré peut voir un peu plus de charges sur sa fiche de paie qu'avant.
 

@@ -298,6 +298,18 @@ a.fichier.absent::after{content:"bientôt disponible";font-weight:600;font-size:
 .quiz .resultat li{break-inside:avoid}
 .quiz .structures{font-size:.88rem;color:var(--discret);font-weight:600}
 .quiz .second{margin-top:14px;font-size:.92rem;padding-top:12px;border-top:2px dashed var(--trait)}
+.simu form{display:grid;gap:14px;margin-top:10px}
+.simu fieldset{border:0;padding:0;margin:0}
+.simu legend,.simu .champ{font-weight:800;color:var(--encre);margin-bottom:6px}
+.simu .options{display:flex;flex-wrap:wrap;gap:10px}
+.simu .options label{display:flex;gap:8px;align-items:center;font-weight:700;background:var(--carte);border:2px solid var(--contour);border-radius:12px;padding:10px 14px;cursor:pointer;box-shadow:3px 3px 0 var(--contour)}
+.simu .options label:has(input:checked){background:var(--lime);color:var(--sur-couleur)}
+.simu .champ{display:flex;flex-direction:column;gap:6px}
+.simu .champ input{font:700 1rem var(--police);color:var(--encre);background:var(--carte);border:2px solid var(--contour);border-radius:12px;padding:10px 14px;max-width:260px}
+.simu .champ[hidden],.simu fieldset[hidden]{display:none}
+.simu .montant{font-size:clamp(2rem,5vw,2.8rem);font-weight:900;color:var(--encre);margin:.1em 0;line-height:1.1}
+.simu .montant small{font-size:.9rem;font-weight:700;color:var(--discret)}
+.simu .petit{font-size:.85rem;color:var(--discret);font-weight:600;margin:0}
 .quiz .actions-quiz{display:flex;gap:12px;flex-wrap:wrap;margin-top:18px}
 @media (max-width:640px){ .quiz .choix{grid-template-columns:minmax(0,1fr)} .quiz .resultat ul{columns:1} }
 
@@ -567,8 +579,61 @@ footer{background:#1E1A19;color:#E9DFDA;margin-top:64px;padding-block:44px calc(
       racine.prepend(som);
     }
     racine.querySelectorAll("[data-quiz]").forEach(function(z){ racine.prepend(z); lancerQuiz(z, racine); });
+    racine.querySelectorAll("[data-simulateur]").forEach(lancerSimulateur);
   }
 
+  /* ---------- Simulateur de salaire (SMIC réglé dans contenu/simulateur.md, attribut data-smic) ---------- */
+  function lancerSimulateur(zone){
+    var SMIC = parseFloat(zone.dataset.smic) || 0, dateSmic = zone.dataset.smicDate || "";
+    var APP = [[27,39,55],[43,51,67],[53,61,78],[100,100,100]]; /* art. D6222-26 : <18, 18-20, 21-25, 26+ */
+    var euros = function(x){ return x.toLocaleString("fr-FR", {minimumFractionDigits:2, maximumFractionDigits:2}) + " €"; };
+    zone.className = "quiz simu";
+    zone.innerHTML = '<span class="quiz-etiquette">Simulateur</span><h2>Combien vais-je gagner ?</h2>'
+      + '<form novalidate>'
+      + '<fieldset><legend>Ton contrat</legend><div class="options">'
+      + '<label><input type="radio" name="type" value="app" checked> Apprentissage</label>'
+      + '<label><input type="radio" name="type" value="pro"> Professionnalisation</label></div></fieldset>'
+      + '<label class="champ">Ton âge<input type="number" name="age" min="15" max="70" value="19" inputmode="numeric"></label>'
+      + '<fieldset data-pour="app"><legend>Année de contrat</legend><div class="options">'
+      + '<label><input type="radio" name="annee" value="0" checked> 1re année</label>'
+      + '<label><input type="radio" name="annee" value="1"> 2e année</label>'
+      + '<label><input type="radio" name="annee" value="2"> 3e année</label></div></fieldset>'
+      + '<fieldset data-pour="pro" hidden><legend>As-tu un bac pro, ou un diplôme professionnel de niveau bac ou plus (BTS, titre pro…) ?</legend><div class="options">'
+      + '<label><input type="radio" name="diplome" value="non" checked> Non</label>'
+      + '<label><input type="radio" name="diplome" value="oui"> Oui</label></div></fieldset>'
+      + '<label class="champ" data-pour="conv">Salaire minimum de ta convention collective (facultatif, brut mensuel)<input type="number" name="conv" min="0" step="0.01" placeholder="Si tu le connais" inputmode="decimal"></label>'
+      + '</form><div class="resultat" aria-live="polite"></div>';
+    var f = zone.querySelector("form"), sortie = zone.querySelector(".resultat");
+    function calculer(){
+      var type = f.type.value, age = parseInt(f.age.value, 10), conv = parseFloat(String(f.conv.value).replace(",", ".")) || 0;
+      zone.querySelector('[data-pour="app"]').hidden = type !== "app";
+      zone.querySelector('[data-pour="pro"]').hidden = type !== "pro";
+      zone.querySelector('[data-pour="conv"]').hidden = !(age >= 21);
+      if(!(age >= 15 && age <= 70)){ sortie.innerHTML = "<p>Indique ton âge pour voir le résultat.</p>"; return; }
+      var brut, pct, base = "du SMIC", loi;
+      if(type === "app"){
+        var t = age < 18 ? 0 : age < 21 ? 1 : age < 26 ? 2 : 3;
+        pct = APP[t][+f.annee.value]; loi = "art. D6222-26 du Code du travail";
+        var ref = SMIC;
+        if(age >= 21 && conv > SMIC){ ref = conv; base = "du minimum de ta convention collective"; }
+        brut = ref * pct / 100;
+      } else {
+        var bonus = f.diplome.value === "oui"; loi = "art. D6325-15 et D6325-16 du Code du travail";
+        if(age < 21) pct = bonus ? 65 : 55; else if(age < 26) pct = bonus ? 80 : 70; else pct = 100;
+        brut = SMIC * pct / 100;
+        if(age >= 26 && conv * 0.85 > brut){ brut = conv * 0.85; pct = 85; base = "du minimum de ta convention collective"; }
+      }
+      /* Net estimé : apprenti sans cotisations salariales jusqu'à 50 % du SMIC ; environ 22 % au-delà, et environ 22 % pour un contrat pro */
+      var net = type === "app" ? brut - 0.22 * Math.max(0, brut - SMIC * 0.5) : brut * 0.78;
+      sortie.innerHTML = '<p class="petit">Ton salaire minimum</p>'
+        + '<p class="montant">' + euros(brut) + ' <small>brut / mois</small></p>'
+        + '<p>Soit <strong>' + pct + ' % ' + base + '</strong>, environ <strong>' + euros(net) + ' net</strong> par mois (estimation) et ' + euros(brut * 12) + ' brut par an.</p>'
+        + '<p class="petit">Pour 35 h par semaine, SMIC à ' + euros(SMIC) + ' brut au ' + echap(dateSmic) + ' (' + loi + '). Ton employeur peut te payer plus.</p>';
+    }
+    f.addEventListener("input", calculer); f.addEventListener("change", calculer);
+    f.addEventListener("submit", function(e){ e.preventDefault(); });
+    calculer();
+  }
   /* ---------- Quiz de personnalité (réglages dans contenu/<nom>.json) ---------- */
   function lancerQuiz(zone, racine){
     zone.classList.add("quiz");

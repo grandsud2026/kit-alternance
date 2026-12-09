@@ -8,6 +8,7 @@
 
 - [Accueil du kit](accueil)
 - [Contrat, droits et devoirs](contrat)
+- [Simulateur de salaire](simulateur)
 - [Postes de nos partenaires](offres)
 
 ## Préparer sa candidature
